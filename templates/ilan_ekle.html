@@ -1,0 +1,95 @@
+{# =====================================================================
+   ilan_ekle.html  |  YENİ İLAN  |  Sorumlu: Ayşegül (2. hafta)
+   Rapordaki "Ekran 2: İlan Ekle" taslağına göre yapıldı.
+   ===================================================================== #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import hata, durum %}
+{% block baslik %}Yeni ilan | BiTabak{% endblock %}
+
+{% block icerik %}
+<div class="form-kutusu">
+  <h1>Yeni ilan</h1>
+  {% if hatalar %}
+    <div class="alert alert-danger" role="alert">İlan yayınlanmadı. Kırmızı yazılı alanları düzelt.
+      Fotoğraf seçtiysen onu yeniden seçmen gerekir.</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    <div class="alan">
+      <label for="title">Başlık</label>
+      <input class="form-control" id="title" name="title" maxlength="120"
+             placeholder="Örnek: Taze simit" value="{{ request.form.title }}" {{ durum(hatalar, 'title') }}>
+      {{ hata(hatalar, 'title') }}
+    </div>
+
+    <div class="alan">
+      <label for="photo">Fotoğraf <span class="istege-bagli">(isteğe bağlı, JPG veya PNG, en fazla 5 MB)</span></label>
+      <input class="form-control" type="file" id="photo" name="photo"
+             accept="image/jpeg,image/png" {{ durum(hatalar, 'photo') }}>
+      {{ hata(hatalar, 'photo') }}
+      <div class="alan-hatasi" id="foto-uyari" role="alert" hidden></div>
+      <img class="onizleme" id="onizleme" alt="Seçtiğin fotoğrafın önizlemesi" hidden>
+    </div>
+
+    {# 3. HAFTA: Yapay zekânın "Önerilen kategori" kutusu buraya gelecek. #}
+
+    <div class="alan">
+      <label for="category_id">Kategori</label>
+      <select class="form-select" id="category_id" name="category_id" {{ durum(hatalar, 'category_id') }}>
+        <option value="">Seçiniz</option>
+        {% for k in kategoriler %}
+          <option value="{{ k.category_id }}" {{ 'selected' if request.form.category_id == k.category_id|string }}>{{ k.name }}</option>
+        {% endfor %}
+      </select>
+      {{ hata(hatalar, 'category_id') }}
+      <p class="ipucu">Hazır yemekler aynı gün teslim edilmeli.</p>
+    </div>
+
+    <div class="yan-yana">
+      <div class="alan">
+        <label for="quantity">Miktar</label>
+        <input class="form-control" id="quantity" name="quantity" inputmode="decimal"
+               value="{{ request.form.quantity }}" {{ durum(hatalar, 'quantity') }}>
+        {{ hata(hatalar, 'quantity') }}
+      </div>
+      <div class="alan">
+        <label for="unit">Birim</label>
+        <select class="form-select" id="unit" name="unit" {{ durum(hatalar, 'unit') }}>
+          {% for b in birimler %}<option {{ 'selected' if request.form.unit == b }}>{{ b }}</option>{% endfor %}
+        </select>
+        {{ hata(hatalar, 'unit') }}
+      </div>
+      <div class="alan">
+        <label for="expiry_date">Son tüketim tarihi</label>
+        <input class="form-control" type="date" id="expiry_date" name="expiry_date"
+               min="{{ bugun.isoformat() }}" value="{{ request.form.expiry_date }}" {{ durum(hatalar, 'expiry_date') }}>
+        {{ hata(hatalar, 'expiry_date') }}
+      </div>
+    </div>
+
+    <div class="alan">
+      <label for="neighborhood_id">Mahalle</label>
+      {% set secili = request.form.neighborhood_id or g.kullanici.neighborhood_id|string %}
+      <select class="form-select" id="neighborhood_id" name="neighborhood_id" {{ durum(hatalar, 'neighborhood_id') }}>
+        {% for m in mahalleler %}
+          <option value="{{ m.neighborhood_id }}" {{ 'selected' if secili == m.neighborhood_id|string }}>{{ m.name }}</option>
+        {% endfor %}
+      </select>
+      {{ hata(hatalar, 'neighborhood_id') }}
+    </div>
+
+    <div class="alan">
+      <label for="address_detail">Teslim adresi</label>
+      <input class="form-control" id="address_detail" name="address_detail" maxlength="255"
+             value="{{ request.form.address_detail }}" {{ durum(hatalar, 'address_detail') }}>
+      {{ hata(hatalar, 'address_detail') }}
+      <p class="ipucu">Adresini yalnızca talebini onayladığın kişi görür.</p>
+    </div>
+
+    <p class="ipucu">Yayınlayarak gıdanın güvenli olduğunu beyan edersin.</p>
+    <button class="btn btn-primary btn-lg">Yayınla</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block js %}<script src="{{ url_for('static', filename='ilan_ekle.js') }}"></script>{% endblock %}
