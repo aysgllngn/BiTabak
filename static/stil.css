@@ -1,0 +1,129 @@
+/* =====================================================================
+   stil.css  |  RENKLER VE GÖRÜNÜM  |  Sorumlu: Ayşegül (2. hafta)
+   Renkleri değiştirmek için yalnızca :root içindeki satırları düzenle.
+   ===================================================================== */
+:root {
+  --mavi: #2360c4;        /* düğmeler ve bağlantılar */
+  --mavi-koyu: #1a4a9a;
+  --mavi-acik: #e5edfb;
+  --krem: #f1eee6;        /* tabağın içi */
+  --cizgi: #afac9c;       /* ince çizgiler */
+  --yazi: #20242c;
+  --yazi-soluk: #5b5f68;
+  --kirmizi: #b3261e;
+}
+
+body { background: #fff; color: var(--yazi); }
+h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+main { padding-top: 1.75rem; padding-bottom: 3rem; min-height: 70vh; }
+a { color: var(--mavi); }
+.container { max-width: 900px; }
+.aciklama { color: var(--yazi-soluk); max-width: 60ch; }
+
+/* Düğmeler (Bootstrap renklerini bizim mavimize çevirir) */
+.btn-primary {
+  --bs-btn-bg: var(--mavi); --bs-btn-border-color: var(--mavi);
+  --bs-btn-hover-bg: var(--mavi-koyu); --bs-btn-hover-border-color: var(--mavi-koyu);
+  --bs-btn-active-bg: var(--mavi-koyu); --bs-btn-active-border-color: var(--mavi-koyu);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--mavi); --bs-btn-border-color: var(--mavi);
+  --bs-btn-hover-bg: var(--mavi); --bs-btn-hover-border-color: var(--mavi);
+  --bs-btn-active-bg: var(--mavi-koyu);
+}
+.btn-link { --bs-btn-color: var(--mavi); text-decoration: none; }
+.btn { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px; }
+
+/* Üst menü */
+.ust-menu { border-bottom: 1px solid var(--cizgi); padding: .75rem 0; }
+.ust-menu-ic { display: flex; align-items: center; gap: 1rem; }
+.marka { display: flex; align-items: center; gap: .5rem; font-size: 1.3rem;
+  font-weight: 700; color: var(--yazi); text-decoration: none; }
+.arama { flex: 1; max-width: 300px; margin: 0 auto; }
+.menu { display: flex; align-items: center; gap: .25rem; }
+
+/* Filtre */
+.filtre { display: flex; gap: .75rem; align-items: end; margin: 1.5rem 0; }
+.filtre > div { flex: 1; }
+label { font-weight: 600; margin-bottom: .25rem; }
+
+/* İlan listesi */
+.ilan-listesi, .sade-liste { list-style: none; padding: 0; margin: 0; }
+.ilan { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0;
+  border-top: 1px solid var(--krem); }
+.ilan-bilgi { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ilan-bilgi h2 { margin-bottom: .25rem; }
+.ilan-bilgi p { margin: 0; color: var(--yazi-soluk); }
+.ilan-bilgi strong { color: var(--yazi); }
+
+/* Tabak: logodaki gibi iç içe iki halka, ortasında yemek */
+.tabak { flex: none; width: 104px; height: 104px; border-radius: 50%; padding: 9px;
+  border: 3px solid var(--mavi); background: #fff; }
+.tabak img, .tabak span { display: flex; width: 100%; height: 100%; border-radius: 50%;
+  border: 1.5px solid var(--cizgi); background: var(--krem); object-fit: cover;
+  align-items: center; justify-content: center; font-size: 2.2rem; }
+.tabak-buyuk { width: 280px; height: 280px; padding: 22px; border-width: 5px; }
+.tabak-buyuk span { font-size: 6rem; }
+
+/* Formlar */
+.form-kutusu { max-width: 640px; margin: 0 auto; }
+.form-dar { max-width: 440px; }
+.alan { margin-bottom: 1.15rem; }
+.form-control, .form-select { border-color: #8a8778; }
+.form-check-input { border-color: #6d6a5e; }
+.form-check-label { font-weight: 400; }
+[aria-invalid="true"] { border-color: var(--kirmizi); border-width: 2px; }
+.alan-hatasi { color: var(--kirmizi); font-size: .925rem; margin-top: .25rem; }
+.istege-bagli, .ipucu { color: var(--yazi-soluk); font-weight: 400; font-size: .925rem; }
+.ipucu { margin: .35rem 0 0; }
+.ipucu + .btn { margin-top: 1rem; }
+.yan-yana { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1rem; }
+.onizleme { display: block; width: 160px; height: 160px; object-fit: cover;
+  border-radius: 50%; border: 3px solid var(--mavi); padding: 8px; margin-top: .75rem; }
+[hidden] { display: none !important; }
+.kvkk { margin-bottom: .75rem; }
+.kvkk summary { color: var(--mavi); cursor: pointer; }
+.kvkk p { margin: .5rem 0 0; font-size: .925rem; }
+.alt-link { margin-top: 1.25rem; }
+
+/* Detay ve hesabım (sade hali) */
+.detay { display: flex; gap: 2rem; align-items: flex-start; }
+.detay > div:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.detay h2 { margin-top: 1.5rem; }
+.talep { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+  padding: .75rem 0; border-top: 1px solid var(--krem); }
+.talep > span { flex: 1; min-width: 130px; }
+.kod-formu { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.kod-formu label { width: 100%; margin: 0; }
+.kod-formu input { width: 120px; letter-spacing: .15em; }
+.kod-kutusu { background: var(--mavi-acik); border-radius: 10px; padding: 1rem 1.25rem; }
+.kod-kutusu strong { display: block; font-size: 2.2rem; letter-spacing: .2em; }
+h1 + h2 { margin-top: 1.25rem; }
+.sade-liste { margin-bottom: 2rem; }
+.sade-liste li { display: flex; justify-content: space-between; gap: 1rem;
+  padding: .7rem 0; border-top: 1px solid var(--krem); }
+
+.bos { text-align: center; padding: 3rem 1rem; }
+.alt-bilgi { color: var(--yazi-soluk); font-size: .875rem; padding: 1.25rem .75rem;
+  border-top: 1px solid var(--krem); }
+
+/* Telefon görünümü (NFR-07: 360 pikselden itibaren düzgün) */
+@media (max-width: 640px) {
+  .ust-menu-ic { flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+  .arama { order: 3; flex-basis: 100%; max-width: none; }
+  .menu .btn { padding: .35rem .5rem; font-size: .925rem; }
+  .marka { font-size: 1.15rem; }
+  .marka img { width: 28px; height: 28px; }
+  .filtre { flex-wrap: wrap; }
+  .filtre > div { flex: 1 1 40%; }
+  .filtre .btn { width: 100%; }
+  .ilan { gap: .75rem; }
+  .tabak:not(.tabak-buyuk) { width: 72px; height: 72px; padding: 6px; }
+  .tabak:not(.tabak-buyuk) span { font-size: 1.5rem; }
+  .yan-yana { grid-template-columns: 1fr 1fr; }
+  .yan-yana .alan:last-child { grid-column: 1 / -1; }
+  .detay { flex-direction: column; }
+  .tabak-buyuk { width: 220px; height: 220px; align-self: center; }
+}

@@ -1,0 +1,25 @@
+{# =====================================================================
+   parcalar.html  |  TEKRAR KULLANILAN PARÇALAR  |  Sorumlu: Ayşegül
+   ===================================================================== #}
+
+{# Tabak: ilan fotoğrafını yuvarlak bir tabağın içinde gösterir #}
+{% macro tabak(ilan, buyuk=false) %}
+<div class="tabak {{ 'tabak-buyuk' if buyuk }}">
+  {% if ilan.photo_url %}
+    <img src="{{ url_for('static', filename='yuklenenler/' ~ ilan.photo_url) }}"
+         alt="{{ ilan.title }} fotoğrafı">
+  {% else %}
+    <span aria-hidden="true">{{ {'Fırın ürünü': '🥖', 'Sebze-meyve': '🍅', 'Hazır yemek': '🍲'}.get(ilan.kategori.name, '🥫') }}</span>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# Hata: bir form alanının altındaki kırmızı açıklama #}
+{% macro hata(hatalar, alan) %}
+{% if hatalar[alan] %}<div class="alan-hatasi" id="{{ alan }}-hata">{{ hatalar[alan] }}</div>{% endif %}
+{% endmacro %}
+
+{# Hatalı alanı ekran okuyucuya da bildirir #}
+{% macro durum(hatalar, alan) %}
+{%- if hatalar[alan] %}aria-invalid="true" aria-describedby="{{ alan }}-hata"{% endif -%}
+{% endmacro %}

@@ -1,0 +1,7 @@
+{# hata.html  |  HATA SAYFASI #}
+{% extends "taslak.html" %}
+{% block baslik %}{{ baslik }} | BiTabak{% endblock %}
+{% block icerik %}
+<div class="bos"><h1>{{ baslik }}</h1><p>{{ mesaj }}</p>
+<a class="btn btn-primary" href="{{ url_for('ilanlar.ana_sayfa') }}">Ana sayfaya dön</a></div>
+{% endblock %}

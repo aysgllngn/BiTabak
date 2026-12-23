@@ -1,0 +1,58 @@
+{# =====================================================================
+   taslak.html  |  ORTAK SAYFA İSKELETİ  |  Sorumlu: Ayşegül (2. hafta)
+   Üst menü, mesajlar ve alt bilgi burada. Diğer sayfalar bunun içine girer.
+   ===================================================================== #}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}BiTabak{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-menu">
+    <div class="container ust-menu-ic">
+      <a class="marka" href="{{ url_for('ilanlar.ana_sayfa') }}">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34">
+        BiTabak
+      </a>
+
+      <form class="arama" action="{{ url_for('ilanlar.ana_sayfa') }}" role="search">
+        <label class="visually-hidden" for="ara">İlanlarda ara</label>
+        <input class="form-control" type="search" id="ara" name="ara"
+               placeholder="Ara..." value="{{ aranan or '' }}">
+      </form>
+
+      <nav class="menu" aria-label="Ana menü">
+        {% if g.kullanici %}
+          <a class="btn btn-primary" href="{{ url_for('ilanlar.ilan_ekle') }}">İlan Ekle</a>
+          <a class="btn btn-link" href="{{ url_for('ilanlar.hesabim') }}">Hesabım</a>
+          <form action="{{ url_for('uyelik.cikis') }}" method="post">
+            <button class="btn btn-link">Çıkış</button>
+          </form>
+        {% else %}
+          <a class="btn btn-link" href="{{ url_for('uyelik.kayit') }}">Kayıt Ol</a>
+          <a class="btn btn-outline-primary" href="{{ url_for('uyelik.giris') }}">Giriş Yap</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    {% for tur, mesaj in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ tur }}" role="status">{{ mesaj }}</div>
+    {% endfor %}
+    {% block icerik %}{% endblock %}
+  </main>
+
+  <footer class="container alt-bilgi">
+    BiTabak bir öğrenci projesidir. Platform aracıdır, gıda denetimi yapmaz.
+  </footer>
+  {% block js %}{% endblock %}
+</body>
+</html>
