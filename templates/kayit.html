@@ -1,0 +1,56 @@
+{# kayit.html  |  KAYIT SAYFASI  |  Sorumlu: Ayşegül (2. hafta) #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import hata, durum %}
+{% block baslik %}Kayıt ol | BiTabak{% endblock %}
+{% block icerik %}
+<div class="form-kutusu form-dar">
+  <h1>Kayıt ol</h1>
+  <form method="post" novalidate>
+    <div class="alan">
+      <label for="full_name">Ad soyad</label>
+      <input class="form-control" id="full_name" name="full_name" maxlength="100"
+             autocomplete="name" value="{{ request.form.full_name }}" {{ durum(hatalar, 'full_name') }}>
+      {{ hata(hatalar, 'full_name') }}
+    </div>
+    <div class="alan">
+      <label for="email">E-posta</label>
+      <input class="form-control" type="email" id="email" name="email" maxlength="120"
+             autocomplete="email" value="{{ request.form.email }}" {{ durum(hatalar, 'email') }}>
+      {{ hata(hatalar, 'email') }}
+    </div>
+    <div class="alan">
+      <label for="password">Şifre <span class="istege-bagli">(en az 8 karakter)</span></label>
+      <input class="form-control" type="password" id="password" name="password"
+             autocomplete="new-password" {{ durum(hatalar, 'password') }}>
+      {{ hata(hatalar, 'password') }}
+    </div>
+    <div class="alan">
+      <label for="neighborhood_id">Mahalle</label>
+      <select class="form-select" id="neighborhood_id" name="neighborhood_id" {{ durum(hatalar, 'neighborhood_id') }}>
+        <option value="">Seçiniz</option>
+        {% for m in mahalleler %}
+          <option value="{{ m.neighborhood_id }}" {{ 'selected' if request.form.neighborhood_id == m.neighborhood_id|string }}>{{ m.name }}</option>
+        {% endfor %}
+      </select>
+      {{ hata(hatalar, 'neighborhood_id') }}
+    </div>
+
+    <details class="kvkk">
+      <summary>Kişisel veriler hakkında aydınlatma metni</summary>
+      <p>BiTabak yalnızca ad soyad, e-posta ve mahalle bilgini toplar. Bu bilgiler
+        üyelik ve gıda paylaşımı için kullanılır. Şifren özetlenerek saklanır,
+        kimse okuyamaz. Talep gönderdiğinde adını ilan sahibi görür. İlan verirsen
+        yazdığın adresi yalnızca talebini onayladığın kişi görür. 6698 sayılı Kanun'a
+        göre verilerini öğrenme, düzeltme ve silinmesini isteme hakkın vardır.</p>
+    </details>
+    <div class="form-check alan">
+      <input class="form-check-input" type="checkbox" id="kvkk" name="kvkk" value="evet"
+             {{ 'checked' if request.form.kvkk == 'evet' }} {{ durum(hatalar, 'kvkk') }}>
+      <label class="form-check-label" for="kvkk">Aydınlatma metnini okudum, verilerimin bu amaçla işlenmesine onay veriyorum.</label>
+      {{ hata(hatalar, 'kvkk') }}
+    </div>
+    <button class="btn btn-primary btn-lg">Kayıt Ol</button>
+  </form>
+  <p class="alt-link">Zaten üye misin? <a href="{{ url_for('uyelik.giris') }}">Giriş yap</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{# giris.html  |  GİRİŞ SAYFASI  |  Sorumlu: Ayşegül (2. hafta) #}
+{% extends "taslak.html" %}
+{% block baslik %}Giriş yap | BiTabak{% endblock %}
+{% block icerik %}
+<div class="form-kutusu form-dar">
+  <h1>Giriş yap</h1>
+  {% if hata %}<div class="alert alert-danger" role="alert">{{ hata }}</div>{% endif %}
+  <form method="post">
+    <div class="alan">
+      <label for="email">E-posta</label>
+      <input class="form-control" type="email" id="email" name="email" required
+             autocomplete="email" value="{{ request.form.email }}">
+    </div>
+    <div class="alan">
+      <label for="password">Şifre</label>
+      <input class="form-control" type="password" id="password" name="password" required
+             autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-lg">Giriş Yap</button>
+  </form>
+  <p class="alt-link">Hesabın yok mu? <a href="{{ url_for('uyelik.kayit') }}">Kayıt ol</a></p>
+</div>
+{% endblock %}
