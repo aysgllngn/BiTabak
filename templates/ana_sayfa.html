@@ -1,0 +1,62 @@
+{# =====================================================================
+   ana_sayfa.html  |  İLAN LİSTESİ  |  Sorumlu: Ayşegül (2. hafta)
+   Rapordaki "Ekran 1: Ana Sayfa" taslağına göre yapıldı.
+   ===================================================================== #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import tabak %}
+{% block baslik %}BiTabak: Mahallendeki ilanlar{% endblock %}
+
+{% block icerik %}
+<h1>Mahallende paylaşılan tabaklar</h1>
+<p class="aciklama">Artan yemek çöpe gitmesin. Beğendiğin ilanı aç, talep gönder, komşundan teslim al.</p>
+
+<form class="filtre">
+  {% if aranan %}<input type="hidden" name="ara" value="{{ aranan }}">{% endif %}
+  <div>
+    <label for="mahalle">Mahalle</label>
+    <select class="form-select" id="mahalle" name="mahalle">
+      <option value="">Tümü</option>
+      {% for m in mahalleler %}
+        <option value="{{ m.neighborhood_id }}" {{ 'selected' if m.neighborhood_id == mahalle_no }}>{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="kategori">Kategori</label>
+    <select class="form-select" id="kategori" name="kategori">
+      <option value="">Tümü</option>
+      {% for k in kategoriler %}
+        <option value="{{ k.category_id }}" {{ 'selected' if k.category_id == kategori_no }}>{{ k.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary">Filtrele</button>
+</form>
+
+{% if aranan or mahalle_no or kategori_no %}
+<p class="sonuc">{{ liste|length }} ilan bulundu{% if aranan %} (arama: "{{ aranan }}"){% endif %}.
+  <a href="{{ url_for('ilanlar.ana_sayfa') }}">Tüm ilanları göster</a></p>
+{% endif %}
+
+{% if liste %}
+<ul class="ilan-listesi">
+  {% for ilan in liste %}
+  <li class="ilan">
+    {{ tabak(ilan) }}
+    <div class="ilan-bilgi">
+      <h2>{{ ilan.title }} - {{ ilan.quantity|miktar }} {{ ilan.unit }}</h2>
+      <p>Son tüketim: <strong>{{ ilan.expiry_date|tarih }}</strong></p>
+      <p>{{ ilan.mahalle.name }} · {{ ilan.kategori.name }}</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('ilanlar.detay', ilan_no=ilan.listing_id) }}"
+       aria-label="{{ ilan.title }} ilanının detayı">Detay</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="bos">
+  <p>Burada şu an ilan yok.</p>
+  <a class="btn btn-primary" href="{{ url_for('ilanlar.ilan_ekle') }}">İlk ilanı sen ekle</a>
+</div>
+{% endif %}
+{% endblock %}
