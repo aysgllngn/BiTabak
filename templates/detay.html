@@ -1,0 +1,61 @@
+{# =====================================================================
+   detay.html  |  İLAN DETAYI VE TALEP (SADE HALİ)
+   Talep işlevlerini deneyebilmek için sade tutuldu. "Ekran 3" taslağındaki
+   son tasarımı 3. haftada Ayşegül tamamlayacak.
+   ===================================================================== #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import tabak %}
+{% block baslik %}{{ ilan.title }} | BiTabak{% endblock %}
+
+{% block icerik %}
+<p><a href="{{ url_for('ilanlar.ana_sayfa') }}">← Listeye dön</a></p>
+<div class="detay">
+  {{ tabak(ilan, buyuk=true) }}
+  <div>
+    <h1>{{ ilan.title }} - {{ ilan.quantity|miktar }} {{ ilan.unit }}</h1>
+    <p>Son tüketim: <strong>{{ ilan.expiry_date|tarih }}</strong></p>
+    <p>{{ ilan.mahalle.name }}, {{ ilan.mahalle.city }} · {{ ilan.kategori.name }}</p>
+    <p>Adres: {% if adres_gorunur %}<strong>{{ ilan.address_detail }}</strong>{% else %}Talep onaylanınca görünür{% endif %}</p>
+
+    {% if benim_ilanim %}
+      <p>İlan durumu: <strong>{{ ilan.status }}</strong></p>
+      <h2>Gelen talepler</h2>
+      {% for t in ilan.talepler %}
+        <div class="talep">
+          <span><strong>{{ t.alici.full_name }}</strong><br>{{ t.status }}</span>
+          {% if t.status == 'beklemede' and ilan.status == 'aktif' %}
+            <form method="post" action="{{ url_for('talepler.onayla', talep_no=t.request_id) }}">
+              <button class="btn btn-primary">Onayla</button></form>
+            <form method="post" action="{{ url_for('talepler.reddet', talep_no=t.request_id) }}">
+              <button class="btn btn-outline-secondary">Reddet</button></form>
+          {% elif t.status == 'onaylandı' %}
+            <form class="kod-formu" method="post" action="{{ url_for('talepler.teslim', talep_no=t.request_id) }}">
+              <label for="kod">Alıcının söylediği kod</label>
+              <input class="form-control" id="kod" name="kod" inputmode="numeric" maxlength="6"
+                     autocomplete="off" required>
+              <button class="btn btn-primary">Teslim Et</button></form>
+          {% endif %}
+        </div>
+      {% else %}
+        <p>Henüz talep yok.</p>
+      {% endfor %}
+
+    {% elif talebim %}
+      <p>Talebinin durumu: <strong>{{ talebim.status }}</strong></p>
+      {% if talebim.status == 'onaylandı' %}
+        <div class="kod-kutusu">Teslim kodun
+          <strong>{{ talebim.pickup_code }}</strong>
+          Gıdayı alırken bu kodu bağışçıya söyle.</div>
+      {% endif %}
+
+    {% elif ilan.status != 'aktif' or tarihi_gecti %}
+      <p><strong>Bu ilan artık talep almıyor.</strong></p>
+    {% elif g.kullanici %}
+      <form method="post" action="{{ url_for('talepler.talep_gonder', ilan_no=ilan.listing_id) }}">
+        <button class="btn btn-primary btn-lg">Talep Gönder</button></form>
+    {% else %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('uyelik.giris') }}">Talep göndermek için giriş yap</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

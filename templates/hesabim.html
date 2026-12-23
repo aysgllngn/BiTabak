@@ -1,0 +1,24 @@
+{# hesabim.html  |  İLANLARIM VE TALEPLERİM (SADE HALİ)
+   Son tasarımı 3. haftada Ayşegül tamamlayacak. #}
+{% extends "taslak.html" %}
+{% block baslik %}Hesabım | BiTabak{% endblock %}
+{% block icerik %}
+<h1>Merhaba, {{ g.kullanici.full_name }}</h1>
+
+<h2>İlanlarım</h2>
+<ul class="sade-liste">
+  {% for i in ilanlarim %}
+    {% set bekleyen = i.talepler|selectattr('status', 'equalto', 'beklemede')|list|length %}
+    <li><a href="{{ url_for('ilanlar.detay', ilan_no=i.listing_id) }}">{{ i.title }}</a>
+      <span>{{ i.status }}{% if bekleyen and i.status == 'aktif' %}, {{ bekleyen }} yeni talep{% endif %}</span></li>
+  {% else %}<li>Henüz ilan eklemedin.</li>{% endfor %}
+</ul>
+
+<h2>Taleplerim</h2>
+<ul class="sade-liste">
+  {% for t in taleplerim %}
+    <li><a href="{{ url_for('ilanlar.detay', ilan_no=t.listing_id) }}">{{ t.ilan.title }}</a>
+      <span>{{ t.status }}</span></li>
+  {% else %}<li>Henüz talep göndermedin.</li>{% endfor %}
+</ul>
+{% endblock %}
