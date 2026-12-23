@@ -1,0 +1,5 @@
+# GitHub'a yüklenmeyecekler
+veri/
+.venv/
+__pycache__/
+static/yuklenenler/
