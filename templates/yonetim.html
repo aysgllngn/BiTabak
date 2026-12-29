@@ -1,0 +1,23 @@
+{# yonetim.html  |  YÖNETİCİ PANELİ (GÖRÜNÜM)  |  Sorumlu: Ayşegül Birangan #}
+{% extends "taslak.html" %}
+{% block baslik %}Yönetim | BiTabak{% endblock %}
+{% block icerik %}
+<div class="kap sayfa">
+  <h1>Yönetim</h1>
+  <dl class="sayilar">
+    <div><dt>Toplam ilan</dt><dd>{{ durumlar.values()|sum }}</dd></div>
+    <div><dt>Aktif ilan</dt><dd>{{ durumlar['aktif'] }}</dd></div>
+    <div><dt>Talep</dt><dd>{{ talep_sayisi }}</dd></div>
+    <div><dt>Teslim</dt><dd>{{ teslim_sayisi }}</dd></div>
+    <div><dt>Kurtarılan gıda</dt><dd>{{ etki.gram|agirlik }}</dd></div>
+    <div><dt>Üye</dt><dd>{{ uye_sayisi }}</dd></div>
+  </dl>
+  <h2>İlanlar</h2>
+  <div class="tablo-kap" tabindex="0" role="region" aria-label="İlan tablosu"><table>
+    <thead><tr><th>Yemek</th><th>Kimden</th><th>Son tüketim</th><th>Durum</th><th>İşlem</th></tr></thead>
+    <tbody>{% for i in ilanlar %}<tr><td><a href="{{ url_for('ilanlar.detay', ilan_no=i.listing_id) }}">{{ i.title }}</a></td>
+      <td>{{ i.restoran.name if i.restoran else 'Komşu, ' ~ i.mahalle.name }}</td><td>{{ i.expiry_at|tarih }}</td><td><span class="rozet">{{ i.status }}</span></td>
+      <td>{% if i.status in ('aktif', 'rezerve') %}<form method="post" action="{{ url_for('ilanlar.kaldir', ilan_no=i.listing_id) }}" data-onay="{{ i.title }} yayından kalkacak. Devam edilsin mi?"><button class="duz">Kaldır</button></form>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{# tarif.html  |  TARİF ÖNERİSİ  |  Sorumlu: Ayşegül Birangan. Rapordaki "Ekran 4". #}
+{% extends "taslak.html" %}
+{% block baslik %}Tarif öner | BiTabak{% endblock %}
+{% block icerik %}
+<div class="kap sayfa">
+  <h1>Elinde ne kaldı?</h1>
+  <form class="tarif-formu">
+    <label for="malzeme">Malzemeleri virgülle ayırarak yaz</label>
+    <div><input class="form-control" id="malzeme" name="malzeme" maxlength="300" value="{{ malzeme }}" placeholder="bayat ekmek, domates, yumurta">
+      <button class="dugme">Tarif öner</button></div>
+  </form>
+  {% if tarifler %}
+  <ul class="tarifler">{% for t in tarifler %}
+    <li class="kutu"><h2>{{ t.ad }}</h2><p>{{ t.sure }} dakika</p><p>{{ t.yapilis }}</p>
+      <p><strong>Elinde var:</strong> {{ t.var|join(', ') }}</p>
+      {% if t.eksik %}<p><strong>Eksik:</strong> {{ t.eksik|join(', ') }}</p>{% endif %}</li>
+  {% endfor %}</ul>
+  <p class="ipucu">Öneridir. Bozulmuş veya son tüketim tarihi geçmiş malzeme kullanma.</p>
+  {% elif tarifler is not none %}
+  <div class="bos"><p>Bu malzemelerle tarif bulamadım. Ekmek, domates, patates gibi temel malzemeler eklemeyi dene.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

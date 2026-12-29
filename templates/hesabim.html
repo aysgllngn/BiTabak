@@ -1,24 +1,32 @@
-{# hesabim.html  |  İLANLARIM VE TALEPLERİM (SADE HALİ)
-   Son tasarımı 3. haftada Ayşegül tamamlayacak. #}
+{# hesabim.html  |  HESABIM  |  Sorumlu: Ayşegül Birangan #}
 {% extends "taslak.html" %}
 {% block baslik %}Hesabım | BiTabak{% endblock %}
 {% block icerik %}
-<h1>Merhaba, {{ g.kullanici.full_name }}</h1>
-
-<h2>İlanlarım</h2>
-<ul class="sade-liste">
-  {% for i in ilanlarim %}
+<div class="kap sayfa">
+  <h1>Merhaba, {{ g.kullanici.full_name }}</h1>
+  <h2>Paylaştıklarım</h2>
+  <ul class="satirlar">{% for i in ilanlarim %}
     {% set bekleyen = i.talepler|selectattr('status', 'equalto', 'beklemede')|list|length %}
     <li><a href="{{ url_for('ilanlar.detay', ilan_no=i.listing_id) }}">{{ i.title }}</a>
-      <span>{{ i.status }}{% if bekleyen and i.status == 'aktif' %}, {{ bekleyen }} yeni talep{% endif %}</span></li>
-  {% else %}<li>Henüz ilan eklemedin.</li>{% endfor %}
-</ul>
+      <span>{% if bekleyen and i.status == 'aktif' %}<strong class="rozet yeni">{{ bekleyen }} yeni talep</strong>{% endif %}
+        <span class="rozet">{{ 'süresi doldu' if i.status == 'aktif' and i.tarihi_gecti else i.status }}</span></span></li>
+  {% else %}<li>Henüz yemek paylaşmadın. <a href="{{ url_for('ilanlar.ilan_ekle') }}">İlkini paylaş</a></li>{% endfor %}</ul>
 
-<h2>Taleplerim</h2>
-<ul class="sade-liste">
-  {% for t in taleplerim %}
+  <h2>Taleplerim</h2>
+  <ul class="satirlar">{% for t in taleplerim %}
     <li><a href="{{ url_for('ilanlar.detay', ilan_no=t.listing_id) }}">{{ t.ilan.title }}</a>
-      <span>{{ t.status }}</span></li>
-  {% else %}<li>Henüz talep göndermedin.</li>{% endfor %}
-</ul>
+      <span>{{ t.portions }} kişilik <span class="rozet {{ 'yeni' if t.status == 'onaylandı' }}">{{ t.status }}</span></span></li>
+  {% else %}<li>Henüz talep göndermedin. <a href="{{ url_for('ilanlar.ana_sayfa') }}#ilanlar">Yemeklere bak</a></li>{% endfor %}</ul>
+
+  <h2>İşletmelerim</h2>
+  <ul class="satirlar">{% for r in g.kullanici.restoranlar %}<li><a href="{{ url_for('restoranlar.detay', restoran_no=r.restaurant_id) }}">{{ r.name }}</a><span>{{ r.kind }}</span></li>{% endfor %}
+    <li><a href="{{ url_for('restoranlar.ekle') }}">İşletme ekle</a></li></ul>
+
+  <details class="hesap-sil"><summary>Hesabımı sil</summary>
+    <p>Adın, e-postan ve adreslerin kalıcı olarak silinir, ilanların yayından kalkar. Bu işlem geri alınamaz.</p>
+    <form method="post" action="{{ url_for('uyelik.hesap_sil') }}">
+      <label for="password">Onaylamak için şifreni yaz</label>
+      <input class="form-control" type="password" id="password" name="password" required autocomplete="current-password">
+      <button class="dugme ikinci">Hesabımı kalıcı olarak sil</button></form></details>
+</div>
 {% endblock %}

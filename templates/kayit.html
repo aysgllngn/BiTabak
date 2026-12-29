@@ -1,9 +1,9 @@
-{# kayit.html  |  KAYIT SAYFASI  |  Sorumlu: Ayşegül (2. hafta) #}
+{# kayit.html  |  KAYIT SAYFASI  |  Sorumlu: Ayşegül Birangan #}
 {% extends "taslak.html" %}
 {% from "parcalar.html" import hata, durum %}
 {% block baslik %}Kayıt ol | BiTabak{% endblock %}
 {% block icerik %}
-<div class="form-kutusu form-dar">
+<div class="kap dar sayfa">
   <h1>Kayıt ol</h1>
   <form method="post" novalidate>
     <div class="alan">
@@ -19,7 +19,7 @@
       {{ hata(hatalar, 'email') }}
     </div>
     <div class="alan">
-      <label for="password">Şifre <span class="istege-bagli">(en az 8 karakter)</span></label>
+      <label for="password">Şifre <span class="ipucu">(en az 8 karakter)</span></label>
       <input class="form-control" type="password" id="password" name="password"
              autocomplete="new-password" {{ durum(hatalar, 'password') }}>
       {{ hata(hatalar, 'password') }}
@@ -40,7 +40,8 @@
       <p>BiTabak yalnızca ad soyad, e-posta ve mahalle bilgini toplar. Bu bilgiler
         üyelik ve gıda paylaşımı için kullanılır. Şifren özetlenerek saklanır,
         kimse okuyamaz. Talep gönderdiğinde adını ilan sahibi görür. İlan verirsen
-        yazdığın adresi yalnızca talebini onayladığın kişi görür. 6698 sayılı Kanun'a
+        yazdığın ev adresini yalnızca talebini onayladığın kişi görür. Konumun sunucuya
+        gönderilmez. Hesabını istediğin an Hesabım sayfasından silebilirsin. 6698 sayılı Kanun'a
         göre verilerini öğrenme, düzeltme ve silinmesini isteme hakkın vardır.</p>
     </details>
     <div class="form-check alan">
@@ -49,7 +50,7 @@
       <label class="form-check-label" for="kvkk">Aydınlatma metnini okudum, verilerimin bu amaçla işlenmesine onay veriyorum.</label>
       {{ hata(hatalar, 'kvkk') }}
     </div>
-    <button class="btn btn-primary btn-lg">Kayıt Ol</button>
+    <button class="dugme">Kayıt ol</button>
   </form>
   <p class="alt-link">Zaten üye misin? <a href="{{ url_for('uyelik.giris') }}">Giriş yap</a></p>
 </div>
