@@ -1,0 +1,14 @@
+{# restoran.html  |  BİR RESTORANIN SAYFASI  |  Sorumlu: Ayşegül Birangan #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import kart %}
+{% block baslik %}{{ restoran.name }} | BiTabak{% endblock %}
+{% block icerik %}
+<div class="kap sayfa">
+  <a class="geri" href="{{ url_for('restoranlar.liste') }}">Bütün restoranlar</a>
+  <h1>{{ restoran.name }}</h1>
+  <p class="kimden restoran-ust" data-enlem="{{ restoran.latitude }}" data-boylam="{{ restoran.longitude }}" data-acilis="{{ restoran.opens_at }}" data-kapanis="{{ restoran.closes_at }}">{{ restoran.kind }}, {{ restoran.address }}, {{ restoran.mahalle.name }}. <span data-acik>{{ restoran.opens_at }} - {{ restoran.closes_at }}</span> <span data-uzaklik></span></p>
+  {% if liste %}<h2>Şu an paylaşılan yemekler</h2><ul class="kartlar">{% for i in liste %}{{ kart(i, gorsel(i)) }}{% endfor %}</ul>
+  {% else %}<div class="bos"><p>Bu işletmede şu an paylaşılan yemek yok.</p></div>{% endif %}
+</div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='konum.js') }}" defer></script>{% endblock %}

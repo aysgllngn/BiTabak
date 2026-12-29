@@ -1,0 +1,23 @@
+{# restoranlar.html  |  ÇEVREDEKİ RESTORANLAR  |  Sorumlu: Ayşegül Birangan #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import restoran_satiri, konum_secici %}
+{% block baslik %}Restoranlar | BiTabak{% endblock %}
+{% block icerik %}
+<div class="kap sayfa">
+  <h1>Çevrendeki restoranlar</h1>
+  {{ konum_secici(mahalleler) }}
+  <nav class="cipler" aria-label="İşletme türü">
+    <a href="{{ url_for('restoranlar.liste') }}" {{ 'aria-current="true"'|safe if not tur }}>Hepsi</a>
+    {% for t in turler %}<a href="{{ url_for('restoranlar.liste', tur=t) }}" {{ 'aria-current="true"'|safe if tur == t }}>{{ t }}</a>{% endfor %}
+  </nav>
+  {% if restoranlar %}
+  <div class="cevre-ic">
+    <div class="harita" data-harita role="img" aria-label="Restoranların sana göre yönünü ve uzaklığını gösteren harita. Aynı bilgiler yandaki listede var."></div>
+    <div><h2 class="visually-hidden">İşletme listesi</h2><ol class="restoran-listesi" data-sirala>{% for r in restoranlar %}{{ restoran_satiri(r, sayilar.get(r.restaurant_id, 0)) }}{% endfor %}</ol></div>
+  </div>
+  {% else %}<div class="bos"><p>Bu türde kayıtlı işletme yok.</p></div>{% endif %}
+  <p class="ipucu">Konumun yalnızca bu tarayıcıda kullanılır, sunucuya gönderilmez. Uzaklıklar kuş uçuşudur.</p>
+  <p>İşletmen mi var? <a href="{{ url_for('restoranlar.ekle') }}">İşletmeni ekle</a></p>
+</div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='konum.js') }}" defer></script>{% endblock %}

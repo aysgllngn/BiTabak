@@ -1,0 +1,31 @@
+{# restoran_ekle.html  |  İŞLETME EKLE  |  Sorumlu: Ayşegül Birangan #}
+{% extends "taslak.html" %}
+{% from "parcalar.html" import hata, durum %}
+{% block baslik %}İşletmeni ekle | BiTabak{% endblock %}
+{% block icerik %}
+<form class="kap dar sayfa" method="post" novalidate>
+  <h1>İşletmeni ekle</h1>
+  <div class="alan"><label for="name">İşletmenin adı</label>
+    <input class="form-control" id="name" name="name" maxlength="100" value="{{ request.form.name }}" {{ durum(hatalar, 'name') }}>{{ hata(hatalar, 'name') }}</div>
+  <div class="ikilik">
+    <div class="alan"><label for="kind">Türü</label>
+      <select class="form-select" id="kind" name="kind" {{ durum(hatalar, 'kind') }}><option value="">Seçiniz</option>{% for t in turler %}<option {{ 'selected' if request.form.kind == t }}>{{ t }}</option>{% endfor %}</select>{{ hata(hatalar, 'kind') }}</div>
+    <div class="alan"><label for="neighborhood_id">Mahalle</label>
+      <select class="form-select" id="neighborhood_id" name="neighborhood_id" {{ durum(hatalar, 'neighborhood_id') }}><option value="">Seçiniz</option>{% for m in mahalleler %}<option value="{{ m.neighborhood_id }}" {{ 'selected' if request.form.neighborhood_id == m.neighborhood_id|string }}>{{ m.name }}</option>{% endfor %}</select>{{ hata(hatalar, 'neighborhood_id') }}</div>
+  </div>
+  <div class="alan"><label for="address">Açık adres</label>
+    <input class="form-control" id="address" name="address" maxlength="255" value="{{ request.form.address }}" {{ durum(hatalar, 'address') }}>{{ hata(hatalar, 'address') }}
+    <p class="ipucu">İşletme adresi herkese görünür.</p></div>
+  <div class="ikilik">
+    <div class="alan"><label for="opens_at">Açılış saati</label>
+      <input class="form-control" type="time" id="opens_at" name="opens_at" value="{{ request.form.opens_at }}" {{ durum(hatalar, 'opens_at') }}>{{ hata(hatalar, 'opens_at') }}</div>
+    <div class="alan"><label for="closes_at">Kapanış saati</label>
+      <input class="form-control" type="time" id="closes_at" name="closes_at" value="{{ request.form.closes_at }}"></div>
+  </div>
+  <div class="alan"><input type="hidden" id="latitude" name="latitude" value="{{ request.form.latitude }}"><input type="hidden" id="longitude" name="longitude" value="{{ request.form.longitude }}">
+    <button class="dugme ikinci" type="button" data-isletme-konum>İşletmenin içindeyim, konumu ekle</button>
+    <p class="ipucu" data-isletme-durum role="status">Eklemezsen mahallenin ortası kullanılır.</p></div>
+  <button class="dugme">İşletmeyi ekle</button>
+</form>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='konum.js') }}" defer></script>{% endblock %}
