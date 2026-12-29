@@ -1,62 +1,114 @@
 {# =====================================================================
-   ana_sayfa.html  |  İLAN LİSTESİ  |  Sorumlu: Ayşegül (2. hafta)
-   Rapordaki "Ekran 1: Ana Sayfa" taslağına göre yapıldı.
+   ana_sayfa.html  |  ANA SAYFA  |  Sorumlu: Ayşegül Birangan
+   1) Açılış  2) Bugünün yemekleri (dinamik kutu)
+   3) Çevrendeki restoranlar  4) Bütün yemekler  5) Etki
    ===================================================================== #}
 {% extends "taslak.html" %}
-{% from "parcalar.html" import tabak %}
-{% block baslik %}BiTabak: Mahallendeki ilanlar{% endblock %}
+{% from "parcalar.html" import yemek, kart, restoran_satiri, konum_secici %}
+{% block baslik %}BiTabak: Artan yemek, komşunun sofrasına{% endblock %}
 
 {% block icerik %}
-<h1>Mahallende paylaşılan tabaklar</h1>
-<p class="aciklama">Artan yemek çöpe gitmesin. Beğendiğin ilanı aç, talep gönder, komşundan teslim al.</p>
-
-<form class="filtre">
-  {% if aranan %}<input type="hidden" name="ara" value="{{ aranan }}">{% endif %}
-  <div>
-    <label for="mahalle">Mahalle</label>
-    <select class="form-select" id="mahalle" name="mahalle">
-      <option value="">Tümü</option>
-      {% for m in mahalleler %}
-        <option value="{{ m.neighborhood_id }}" {{ 'selected' if m.neighborhood_id == mahalle_no }}>{{ m.name }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <div>
-    <label for="kategori">Kategori</label>
-    <select class="form-select" id="kategori" name="kategori">
-      <option value="">Tümü</option>
-      {% for k in kategoriler %}
-        <option value="{{ k.category_id }}" {{ 'selected' if k.category_id == kategori_no }}>{{ k.name }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <button class="btn btn-primary">Filtrele</button>
-</form>
-
-{% if aranan or mahalle_no or kategori_no %}
-<p class="sonuc">{{ liste|length }} ilan bulundu{% if aranan %} (arama: "{{ aranan }}"){% endif %}.
-  <a href="{{ url_for('ilanlar.ana_sayfa') }}">Tüm ilanları göster</a></p>
-{% endif %}
-
-{% if liste %}
-<ul class="ilan-listesi">
-  {% for ilan in liste %}
-  <li class="ilan">
-    {{ tabak(ilan) }}
-    <div class="ilan-bilgi">
-      <h2>{{ ilan.title }} - {{ ilan.quantity|miktar }} {{ ilan.unit }}</h2>
-      <p>Son tüketim: <strong>{{ ilan.expiry_date|tarih }}</strong></p>
-      <p>{{ ilan.mahalle.name }} · {{ ilan.kategori.name }}</p>
+{% if not (aranan or mahalle_no or kategori_no) %}
+<section class="acilis" aria-labelledby="acilis-baslik">
+  <img class="kirinti" src="{{ url_for('static', filename='fotograflar/kirinti.webp') }}" alt="" data-hiz="0.12">
+  <div class="kap acilis-ic">
+    <div class="acilis-yazi">
+      <h1 id="acilis-baslik">Artan yemek, komşunun sofrasına</h1>
+      <p>Lokantada, fırında ya da evde artan yemeği çöpe gitmeden paylaş. Yakınındaki yemeği seç, talep gönder, teslim al.</p>
+      <div class="dugmeler">
+        <a class="dugme" href="#sofra">Bugün ne var?</a>
+        <a class="dugme ikinci" href="#cevre">Çevremdeki restoranlar</a>
+      </div>
     </div>
-    <a class="btn btn-outline-primary" href="{{ url_for('ilanlar.detay', ilan_no=ilan.listing_id) }}"
-       aria-label="{{ ilan.title }} ilanının detayı">Detay</a>
-  </li>
-  {% endfor %}
-</ul>
-{% else %}
-<div class="bos">
-  <p>Burada şu an ilan yok.</p>
-  <a class="btn btn-primary" href="{{ url_for('ilanlar.ilan_ekle') }}">İlk ilanı sen ekle</a>
-</div>
+    <div class="acilis-gorsel" data-hiz="0.06"><div class="tas-tabak"></div>
+      <img src="{{ url_for('static', filename='fotograflar/ekmek.webp') }}" alt="Kâğıda sarılı taze ekmek" width="1100" height="651" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section id="sofra" class="sofra" aria-labelledby="sofra-baslik">
+  <div class="kap">
+    <div class="orta-baslik"><h2 id="sofra-baslik">Bugünün yemekleri</h2>
+      <p>Birini seç, bilgileri anında gör.</p></div>
+    {% if sofra %}
+    <div class="cipler" role="group" aria-label="Yemek türü">
+      <button type="button" aria-pressed="true" data-tur="">Hepsi</button>
+      {% for k in kategoriler %}<button type="button" aria-pressed="false" data-tur="{{ k.name }}">{{ k.name }}</button>{% endfor %}
+    </div>
+    <div class="masa">
+      <div class="vitrin">
+        <div class="buyuk"><div class="tas-tabak"></div>{{ yemek(sofra[0].gorsel, sofra[0].fotograf) }}</div>
+        <div class="serit" data-serit></div>
+      </div>
+      <article class="kutu" id="kutu" aria-live="off"></article>
+    </div>
+    {% else %}
+    <p class="bos">Şu an paylaşılan yemek yok. İlkini sen paylaşabilirsin.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="cevre" class="panelli" aria-labelledby="cevre-baslik">
+  <div class="kap">
+    <div class="orta-baslik"><h2 id="cevre-baslik">Çevrendeki restoranlar</h2>
+      <p>Bulunduğun yere göre, yakından uzağa.</p></div>
+    {{ konum_secici(mahalleler) }}
+    <div class="cevre-ic">
+      <div class="harita" data-harita role="img" aria-label="Restoranların sana göre yönünü ve uzaklığını gösteren harita. Aynı bilgiler yandaki listede var."></div>
+      <ol class="restoran-listesi" data-sirala>
+        {% for r in restoranlar %}
+          {{ restoran_satiri(r, sofra|selectattr('restoranNo', 'equalto', r.restaurant_id)|list|length) }}
+        {% endfor %}
+      </ol>
+    </div>
+    <p class="ipucu">Konumun yalnızca bu tarayıcıda kullanılır, sunucuya gönderilmez. Uzaklıklar kuş uçuşudur.</p>
+  </div>
+</section>
 {% endif %}
+
+<section id="ilanlar" aria-labelledby="ilanlar-baslik">
+  <div class="kap">
+    <div class="orta-baslik"><h2 id="ilanlar-baslik">Bütün yemekler</h2></div>
+    <form class="filtre" action="{{ url_for('ilanlar.ana_sayfa') }}#ilanlar">
+      <div class="genis"><label for="ara">Yemek ara</label>
+        <input class="form-control" type="search" id="ara" name="ara" value="{{ aranan }}" placeholder="Örnek: çorba"></div>
+      <div><label for="mahalle">Mahalle</label>
+        <select class="form-select" id="mahalle" name="mahalle"><option value="">Tümü</option>
+          {% for m in mahalleler %}<option value="{{ m.neighborhood_id }}" {{ 'selected' if m.neighborhood_id == mahalle_no }}>{{ m.name }}</option>{% endfor %}
+        </select></div>
+      <div><label for="kategori">Kategori</label>
+        <select class="form-select" id="kategori" name="kategori"><option value="">Tümü</option>
+          {% for k in kategoriler %}<option value="{{ k.category_id }}" {{ 'selected' if k.category_id == kategori_no }}>{{ k.name }}</option>{% endfor %}
+        </select></div>
+      <div><label for="sirala">Sırala</label>
+        <select class="form-select" id="sirala" data-kart-sirala><option value="sure">Süresi az kalan</option><option value="yakin">Bana yakın</option></select></div>
+      <button class="dugme">Filtrele</button>
+    </form>
+    {% if aranan or mahalle_no or kategori_no %}
+      <p class="sonuc" role="status">{{ liste|length }} yemek bulundu. <a href="{{ url_for('ilanlar.ana_sayfa') }}#ilanlar">Hepsini göster</a></p>
+    {% endif %}
+    {% if liste %}
+      <ul class="kartlar">{% for i in liste %}{{ kart(i, gorsel(i)) }}{% endfor %}</ul>
+    {% else %}
+      <div class="bos"><p>Bu seçimle yemek bulunamadı.</p>
+        <a class="dugme" href="{{ url_for('ilanlar.ilan_ekle') }}">Sen paylaş</a></div>
+    {% endif %}
+  </div>
+</section>
+
+{% if not (aranan or mahalle_no or kategori_no) %}
+<section class="etki" aria-label="Şimdiye kadar">
+  <div class="kap etki-ic">
+    <p><strong data-say="{{ etki.kisi }}">{{ etki.kisi }}</strong> kişilik yemek teslim edildi</p>
+    <p><strong>{{ etki.gram|agirlik }}</strong> gıda çöpe gitmedi</p>
+    <p><strong data-say="{{ etki.restoran }}">{{ etki.restoran }}</strong> işletme sofrada</p>
+  </div>
+</section>
+{% endif %}
+<script type="application/json" id="sofra-veri">{{ sofra|tojson }}</script>
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='konum.js') }}" defer></script>
+<script src="{{ url_for('static', filename='kutu.js') }}" defer></script>
+<script src="{{ url_for('static', filename='sofra.js') }}" defer></script>
 {% endblock %}
