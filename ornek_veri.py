@@ -11,7 +11,7 @@ import secrets
 from datetime import datetime, timedelta
 
 from models import Ilan, Kategori, Kullanici, Mahalle, Restoran, Rol, Talep, db
-from uyelik import sifre_ozetle
+from uyelik import sifre_dogru_mu, sifre_ozetle
 
 ILCE, IL = "Merkez", "Bartın"
 # Mahalle adı ve yaklaşık orta noktası (enlem, boylam)
@@ -91,11 +91,6 @@ def veri_ekle():
     ozet = sifre_ozetle(DENEME_SIFRESI)
     uye = {e: Kullanici(full_name=ad, email=e, password_hash=ozet, rol=roller[rol],
                         mahalle=mahalle[m]) for e, ad, rol, m in UYELER}
-    # İnternette herkes bu dosyayı okuyabilir. Bu yüzden orada yöneticinin
-    # şifresi koddan değil, YONETICI_SIFRESI ayarından gelir.
-    if os.environ.get("VERCEL"):
-        uye["yonetici@example.com"].password_hash = sifre_ozetle(
-            os.environ.get("YONETICI_SIFRESI") or secrets.token_urlsafe(24))
     db.session.add_all(uye.values())
 
     restoran = {}
@@ -128,6 +123,19 @@ def veri_ekle():
         db.session.add(Talep(ilan=eski, alici=uye["ogrenci@example.com"], portions=kisi,
                              status="teslim edildi", pickup_code="000000",
                              requested_at=simdi - timedelta(hours=27)))
+    db.session.commit()
+
+
+def yonetici_sifresi():
+    """İnternette herkes bu dosyayı okuyabilir. Bu yüzden orada yöneticinin
+    şifresi koddan değil, Vercel'deki YONETICI_SIFRESI ayarından gelir.
+    Ayar yoksa deneme şifresi kapatılır ve yönetici olarak girilemez."""
+    yonetici = Kullanici.query.filter_by(email="yonetici@example.com").one()
+    sifre = os.environ.get("YONETICI_SIFRESI")
+    if sifre and not sifre_dogru_mu(sifre, yonetici.password_hash):
+        yonetici.password_hash = sifre_ozetle(sifre)
+    elif not sifre and sifre_dogru_mu(DENEME_SIFRESI, yonetici.password_hash):
+        yonetici.password_hash = sifre_ozetle(secrets.token_urlsafe(24))
     db.session.commit()
 
 

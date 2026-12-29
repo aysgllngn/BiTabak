@@ -6,6 +6,7 @@
 # Adres:             http://127.0.0.1:5000
 # =====================================================================
 import gzip
+import hashlib
 import os
 import secrets
 import threading
@@ -17,7 +18,7 @@ from flask import Flask, render_template, request
 
 from ilanlar import gorsel_adresi, ilanlar
 from models import Rol, db
-from ornek_veri import ornekleri_tazele, veri_ekle
+from ornek_veri import ornekleri_tazele, veri_ekle, yonetici_sifresi
 from restoranlar import restoranlar
 from talepler import talepler
 from uyelik import uyelik
@@ -48,6 +49,10 @@ def gizli_anahtar():
     """Giriş çerezlerini korur. İlk açılışta rastgele üretilir ve saklanır."""
     if os.environ.get("SECRET_KEY"):
         return os.environ["SECRET_KEY"]
+    if veritabani_adresi().startswith("postgresql"):
+        # İnternette sunucu sık sık yeniden başlar. Anahtar her seferinde aynı
+        # kalsın diye, kimsenin bilmediği veritabanı adresinden türetilir.
+        return hashlib.sha256(("BiTabak" + veritabani_adresi()).encode()).hexdigest()
     yol = os.path.join(VERI_KLASORU, "gizli_anahtar.txt")
     if not os.path.exists(yol):
         with open(yol, "w") as dosya:
@@ -74,6 +79,8 @@ with app.app_context():
     if Rol.query.count() == 0:
         veri_ekle()
     ornekleri_tazele()
+    if INTERNETTE:
+        yonetici_sifresi()
 
 
 @app.after_request

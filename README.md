@@ -2,6 +2,8 @@
 
 Artan yemeği mahalledeki komşularla buluşturan paylaşım sitesi.
 
+**Canlı site:** https://bitabak.vercel.app
+
 ![Ana sayfa](belgeler/ekranlar/1_Ana_Sayfa.png)
 
 ## Neler yapıyor?
