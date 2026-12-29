@@ -1,7 +1,7 @@
-{# hata.html  |  HATA SAYFASI #}
+{# hata.html  |  HATA SAYFASI  |  Sorumlu: Ayşegül Birangan #}
 {% extends "taslak.html" %}
 {% block baslik %}{{ baslik }} | BiTabak{% endblock %}
 {% block icerik %}
-<div class="bos"><h1>{{ baslik }}</h1><p>{{ mesaj }}</p>
-<a class="btn btn-primary" href="{{ url_for('ilanlar.ana_sayfa') }}">Ana sayfaya dön</a></div>
+<div class="kap bos hata-sayfasi"> <img src="{{ url_for('static', filename='fotograflar/kurabiye.webp') }}" alt="" width="260" height="260">
+<h1>{{ baslik }}</h1><p>{{ mesaj }}</p><a class="dugme" href="{{ url_for('ilanlar.ana_sayfa') }}">Ana sayfaya dön</a></div>
 {% endblock %}

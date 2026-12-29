@@ -1,16 +1,46 @@
 {# =====================================================================
-   parcalar.html  |  TEKRAR KULLANILAN PARÇALAR  |  Sorumlu: Ayşegül
+   parcalar.html  |  TEKRAR KULLANILAN PARÇALAR  |  Sorumlu: Ayşegül Birangan
    ===================================================================== #}
 
-{# Tabak: ilan fotoğrafını yuvarlak bir tabağın içinde gösterir #}
-{% macro tabak(ilan, buyuk=false) %}
-<div class="tabak {{ 'tabak-buyuk' if buyuk }}">
-  {% if ilan.photo_url %}
-    <img src="{{ url_for('static', filename='yuklenenler/' ~ ilan.photo_url) }}"
-         alt="{{ ilan.title }} fotoğrafı">
-  {% else %}
-    <span aria-hidden="true">{{ {'Fırın ürünü': '🥖', 'Sebze-meyve': '🍅', 'Hazır yemek': '🍲'}.get(ilan.kategori.name, '🥫') }}</span>
-  {% endif %}
+{# Yemek fotoğrafı. foto=true ise üyenin yüklediği fotoğraftır. #}
+{% macro yemek(resim, foto=false, ad='', gecis='', tembel=false) %}
+<div class="yemek {{ 'foto' if foto }}" {% if gecis %}style="view-transition-name: {{ gecis }}"{% endif %}>
+  <img src="{{ resim }}" alt="{{ ad }}" width="760" height="760" {{ 'loading="lazy"'|safe if tembel }}>
+</div>
+{% endmacro %}
+
+{# İlan kartı #}
+{% macro kart(ilan, resim) %}
+<li class="kart" data-enlem="{{ (ilan.restoran or ilan.mahalle).latitude }}" data-boylam="{{ (ilan.restoran or ilan.mahalle).longitude }}" data-bitis="{{ ilan.expiry_at.isoformat() }}">
+  {{ yemek(resim, ilan.fotograf, '', 'yemek-' ~ ilan.listing_id, true) }}
+  <h3><a href="{{ url_for('ilanlar.detay', ilan_no=ilan.listing_id) }}">{{ ilan.title }}</a></h3>
+  <p class="kart-yer">{{ ilan.restoran.name if ilan.restoran else 'Komşudan, ' ~ ilan.mahalle.name }} <span data-uzaklik></span></p>
+  <p class="kart-bilgi">{{ ilan.weight_g|agirlik }}, {{ ilan.kalan_kisi }} kişilik<br><strong data-kalan-sure>{{ ilan.expiry_at|tarih }}</strong></p>
+  <span class="dugme koyu" aria-hidden="true">İncele</span>
+</li>
+{% endmacro %}
+
+{# Restoran satırı #}
+{% macro restoran_satiri(r, sayi) %}
+<li class="restoran" data-enlem="{{ r.latitude }}" data-boylam="{{ r.longitude }}" data-no="{{ r.restaurant_id }}" data-acilis="{{ r.opens_at }}" data-kapanis="{{ r.closes_at }}">
+  <span class="sira" aria-hidden="true"></span>
+  <div><h3><a href="{{ url_for('restoranlar.detay', restoran_no=r.restaurant_id) }}">{{ r.name }}</a></h3>
+    <p>{{ r.kind|capitalize }}, {{ r.mahalle.name }}. <span data-acik>{{ r.opens_at }} - {{ r.closes_at }}</span></p></div>
+  <p class="restoran-sag"><strong data-uzaklik></strong><br>{% if sayi %}{{ sayi }} yemek var{% else %}Şu an yemek yok{% endif %}</p>
+</li>
+{% endmacro %}
+
+{# Konum seçme şeridi #}
+{% macro konum_secici(mahalleler_listesi) %}
+<div class="konum">
+  <button class="dugme" type="button" data-konum-al>Konumumu kullan</button>
+  <label for="konum-mahalle">veya mahalle seç</label>
+  <select class="form-select" id="konum-mahalle" data-konum-mahalle>
+    {% for m in mahalleler_listesi %}
+      <option value="{{ m.latitude }},{{ m.longitude }}" {{ 'selected' if g.kullanici and g.kullanici.neighborhood_id == m.neighborhood_id }}>{{ m.name }}</option>
+    {% endfor %}
+  </select>
+  <p data-konum-durum role="status"></p>
 </div>
 {% endmacro %}
 
