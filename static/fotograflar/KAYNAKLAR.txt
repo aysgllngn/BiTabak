@@ -1,0 +1,26 @@
+FOTOĞRAFLARIN KAYNAKLARI
+========================
+Unsplash (Unsplash Lisansı, ücretsiz kullanım: https://unsplash.com/license)
+  corba      https://unsplash.com/photos/xVgE_mCA8fk
+  turlu      https://unsplash.com/photos/y_7KLDoPlAc
+  menemen    https://unsplash.com/photos/64zZ_h_HCTs
+  pilav      https://unsplash.com/photos/rQX9eVpSFz8
+  kofte      https://unsplash.com/photos/Q767BOxOaMk
+  firin      https://unsplash.com/photos/G3QteM5boY8
+  borek      https://unsplash.com/photos/d-8fqEUZ7Eg
+  baklava    https://unsplash.com/photos/RorWhjgHcHw
+  kurabiye   https://unsplash.com/photos/kID9sxbJ3BQ
+  koy        https://unsplash.com/photos/9bxJoydEv4U
+  kek        https://unsplash.com/photos/1GOk9DEGQ8E
+  kakao      https://unsplash.com/photos/LDnmyOaA-ew
+  elma       https://unsplash.com/photos/QkHLrv9kT0k
+  recel      https://unsplash.com/photos/H-k2TvVj3g0
+
+Public Domain Recipes ve Based Cooking (kamu malı, Unlicense)
+  https://github.com/ronaldl29/public-domain-recipes
+  https://github.com/LukeSmithxyz/based.cooking
+  ekmek, lokma, makarna, salata, strudel, sutlac, kirinti
+
+kucuk klasöründe aynı fotoğrafların küçük boyları var.
+Fotoğraflar kırpıldı ve renkleri koyu zemine göre ayarlandı.
+tas.webp bu proje için üretildi.
