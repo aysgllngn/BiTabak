@@ -1,0 +1,79 @@
+﻿BiTabak
+=======
+Artan yemek, komşunun sofrasına.
+
+
+SİTEYİ AÇMAK (Windows)
+----------------------
+1) Bilgisayarda Python yoksa python.org adresinden indir.
+   Kurarken "Add python.exe to PATH" kutusunu işaretle.
+2) Klasördeki BASLAT dosyasına çift tıkla.
+   İlk açılışta internet gerekir ve birkaç dakika sürebilir.
+3) Tarayıcı kendiliğinden açılır. Açılmazsa adres çubuğuna yaz:
+   http://127.0.0.1:5000
+4) Kapatmak için siyah pencerede Ctrl + C tuşlarına bas.
+
+
+DENEME ÜYELERİ (hepsinin şifresi: Deneme123)
+--------------------------------------------
+   lokanta@example.com     3 işletmesi var, yemek paylaşır
+   firin@example.com       4 işletmesi var, yemek paylaşır
+   komsu@example.com       evden paylaşır
+   ogrenci@example.com     yemek ister
+   yonetici@example.com    yönetici paneli
+
+
+HOCAYA NASIL GÖSTERİLİR? (yaklaşık 5 dakika)
+--------------------------------------------
+İki pencere aç: biri normal, biri gizli pencere (Ctrl + Shift + N).
+
+1) Ana sayfada "Bugünün yemekleri" bölümünden birkaç yemeğe tıkla.
+   Tabaktaki yemek değişir; gram, pişme zamanı, geri sayım ve kişi sayısı değişir.
+2) "Çevrendeki restoranlar" bölümünde "Konumumu kullan"a bas veya
+   mahalle değiştir. Harita ve sıralama değişir.
+3) Normal pencere: komsu@example.com ile gir, "Yemek paylaş"a bas.
+   Yemeğin adını yaz. Yapay zekâ kategori önerir, yandaki kutu değişir.
+4) Yemeği yayınla.
+5) Gizli pencere: ogrenci@example.com ile gir, yemeği aç, talep gönder.
+   Ev adresi gizlidir.
+6) Normal pencere: talebi onayla. Öğrencinin kutusundaki kişi sayısı
+   sayfa yenilenmeden 10 saniye içinde değişir.
+7) Gizli pencereyi yenile: adres ve 6 haneli kod görünür.
+8) Normal pencere: kodu yaz, "Teslim et"e bas.
+9) "Tarif öner" sayfasına "bayat ekmek, domates" yaz.
+10) yonetici@example.com ile girip yönetici panelini göster.
+
+
+KİM HANGİ DOSYADAN SORUMLU?
+---------------------------
+HATİCE SÜMEYRA AKKAYA (veritabanı, arka yüz, yapay zekâ, testler)
+   models.py          8 tablo
+   ornek_veri.py      Veritabanı kurulumu ve örnek veriler
+   uyelik.py          Kayıt, giriş, hesap silme
+   ilanlar.py         İlan ekleme, listeleme, gıda güvenliği kuralları
+   restoranlar.py     Restoranlar ve konum
+   talepler.py        Talep, onay, iptal, teslim kodu
+   yapay_zeka.py      Kategori ve tarif önerisi
+   egitim_verisi.py   Yapay zekânın öğrendiği örnekler
+   tarifler.py        Tarif listesi
+   yonetim.py         Yönetici paneli
+   testler.py         Otomatik testler
+   app.py             Siteyi başlatır
+
+AYŞEGÜL BİRANGAN (ön yüz)
+   templates          Bütün sayfalar
+   static             Renkler, geçişler, çizimler, harita, dinamik kutu
+
+
+SİTE ÇALIŞIYOR MU DİYE DENEMEK
+------------------------------
+Klasörün içinde komut penceresi açıp şunu yaz:
+   .venv\Scripts\python testler.py
+Sonunda "OK" yazarsa bütün testler geçmiştir.
+
+
+BİLİNMESİ GEREKENLER
+--------------------
+Sitedeki işletmeler, kişiler, adresler ve konumlar örnektir.
+Her şeyi sıfırlamak için siteyi kapat, "veri" klasörünü sil, yeniden aç.
+DİKKAT: "veri" klasörünü silmek bütün üyeleri ve ilanları siler.
