@@ -30,6 +30,15 @@ python3 -m venv .venv
 
 Testler: `python testler.py`. Deneme üyeleri `OKUBENI.txt` dosyasında.
 
+## Belgeler
+
+| Klasör | İçinde ne var? |
+|---|---|
+| [belgeler/ekranlar](belgeler/ekranlar) | Sitenin son halinden ekran görüntüleri |
+| [belgeler/taslaklar](belgeler/taslaklar) | Kod yazmadan önce çizilen ilk taslaklar (mockup) |
+| [belgeler/raporlar](belgeler/raporlar) | Proje raporları |
+| [belgeler](belgeler) | ER ve kullanım durumu diyagramları |
+
 ## Ekip ve görevler
 
 - **Ayşegül Birangan:** gereksinimler, ekran taslakları, ön yüz (HTML, CSS, JavaScript)
